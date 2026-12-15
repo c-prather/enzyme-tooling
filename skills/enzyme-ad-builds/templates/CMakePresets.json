@@ -1,0 +1,46 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "reactant",
+      "displayName": "Reactant + Enzyme-JAX compiler",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/reactant",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "EXAMPLE_BACKEND": "reactant"
+      }
+    },
+    {
+      "name": "enzyme",
+      "displayName": "Plain Enzyme compiler plugin",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/enzyme",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "EXAMPLE_BACKEND": "enzyme"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "reactant", "configurePreset": "reactant" },
+    { "name": "enzyme", "configurePreset": "enzyme" }
+  ],
+  "testPresets": [
+    {
+      "name": "reactant",
+      "configurePreset": "reactant",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "enzyme",
+      "configurePreset": "enzyme",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
